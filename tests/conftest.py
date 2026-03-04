@@ -5,6 +5,10 @@ import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
+from constants import UserData, Urls
+from locators.locators import LoginPageLocators, MainPageLocators
 
 
 @pytest.fixture
@@ -26,9 +30,6 @@ def driver():
 @pytest.fixture
 def login(driver):
     """Фикстура для логина пользователя"""
-    from constants import UserData, Urls
-    from locators.locators import LoginPageLocators, MainPageLocators
-    from selenium.webdriver.support import expected_conditions as EC
     
     driver.get(Urls.LOGIN)
     
